@@ -2,10 +2,10 @@
 
 
 class Mastermind
-  attr_reader :turn, :max_turn, :code_bits, :code_max_length
+  attr_reader :current_turn, :max_turn, :code_bits, :code_max_length
 
   def initialize(max_turn = 12, color = 6, code_max_length = 4)
-    @turn = 0
+    @current_turn = 0
     @max_turn = max_turn
     @code_bits = (1..color) # range
     @code_max_length = code_max_length
@@ -26,7 +26,7 @@ class Mastermind
 end
 
 m = Mastermind.new
-# p m.turn
+# p m.current_turn
 # p m.max_turn
 # p m.code_bits
 p m.generate_a_code
