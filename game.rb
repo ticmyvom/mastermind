@@ -2,8 +2,7 @@
 
 
 class Mastermind
-  attr_reader :current_turn, :max_turn, :code_bits, :code_max_length
-  attr_accessor :code, :code_bits_frequency # may be set to writable only?
+  attr_reader :current_turn, :max_turn, :code_bits, :code_max_length, :code
 
   def initialize(max_turn = 12, color = 6, code_max_length = 4)
     @current_turn = 0
@@ -12,7 +11,10 @@ class Mastermind
     @code_max_length = code_max_length
     @hints_given = []
     @code = generate_a_code
-    @code_bits_frequency = calculate_frequency(@code)
+  end
+
+  def change_code_manually(new_code)
+    @code = new_code
   end
 
   def generate_a_code
@@ -33,7 +35,7 @@ class Mastermind
     # Assume input's length is the same as @code_max_length
     # Assume input is a string of digits in range @code_bits, with no space.
 
-    frequency_helper = code_bits_frequency # we shall modify this value and not the original one
+    frequency_helper = calculate_frequency(@code)
 
     hint, counted, frequency_helper = generate_black_hint(input, frequency_helper)
 
@@ -75,7 +77,13 @@ m = Mastermind.new
 # p m.current_turn
 # p m.max_turn
 # p m.code_bits
-p m.code
-p "1122 #{m.generate_hint('1122')}"
-p "3344 #{m.generate_hint('3344')}"
-p "6655 #{m.generate_hint('6655')}"
+p m.change_code_manually('6652')
+p "1122 #{m.generate_hint('1122')}" # should be 'b'
+p "2211 #{m.generate_hint('2211')}" # should be 'r'
+p "2566 #{m.generate_hint('2566')}" # should be 'rrrr'
+p "3344 #{m.generate_hint('3344')}" # should be ''
+p "6655 #{m.generate_hint('6655')}" # should be 'bbb'
+p "6621 #{m.generate_hint('6621')}" # should be 'bbr'
+p "6625 #{m.generate_hint('6625')}" # should be 'bbrr'
+p "5662 #{m.generate_hint('5662')}" # should be 'bbrr'
+p "6652 #{m.generate_hint('6652')}" # should be 'bbbb'
