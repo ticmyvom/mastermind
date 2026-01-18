@@ -1,16 +1,19 @@
 # frozen_string_literal: true
 
+# TODO: add some check?
 
 class Mastermind
-  attr_reader :current_turn, :max_turn, :code_bits, :code_max_length, :code
+  attr_reader :max_turn, :code_bits, :code_max_length, :code
+  attr_accessor :current_turn, :won
 
   def initialize(max_turn = 12, color = 6, code_max_length = 4)
-    @current_turn = 0
+    @current_turn = 1
     @max_turn = max_turn
     @code_bits = (1..color) # range
     @code_max_length = code_max_length
     @hints_given = []
     @code = generate_a_code
+    @won = false
   end
 
   def change_code_manually(new_code)
@@ -50,6 +53,10 @@ class Mastermind
     hint
   end
 
+  def match?(input)
+    input == @code
+  end
+
   private
 
   def calculate_frequency(input)
@@ -73,17 +80,17 @@ class Mastermind
   end
 end
 
-m = Mastermind.new
+# m = Mastermind.new
 # p m.current_turn
 # p m.max_turn
 # p m.code_bits
-p m.change_code_manually('6652')
-p "1122 #{m.generate_hint('1122')}" # should be 'b'
-p "2211 #{m.generate_hint('2211')}" # should be 'r'
-p "2566 #{m.generate_hint('2566')}" # should be 'rrrr'
-p "3344 #{m.generate_hint('3344')}" # should be ''
-p "6655 #{m.generate_hint('6655')}" # should be 'bbb'
-p "6621 #{m.generate_hint('6621')}" # should be 'bbr'
-p "6625 #{m.generate_hint('6625')}" # should be 'bbrr'
-p "5662 #{m.generate_hint('5662')}" # should be 'bbrr'
-p "6652 #{m.generate_hint('6652')}" # should be 'bbbb'
+# p m.change_code_manually('6652')
+# p "1122 #{m.generate_hint('1122')}" # should be 'b'
+# p "2211 #{m.generate_hint('2211')}" # should be 'r'
+# p "2566 #{m.generate_hint('2566')}" # should be 'rrrr'
+# p "3344 #{m.generate_hint('3344')}" # should be ''
+# p "6655 #{m.generate_hint('6655')}" # should be 'bbb'
+# p "6621 #{m.generate_hint('6621')}" # should be 'bbr'
+# p "6625 #{m.generate_hint('6625')}" # should be 'bbrr'
+# p "5662 #{m.generate_hint('5662')}" # should be 'bbrr'
+# p "6652 #{m.generate_hint('6652')}" # should be 'bbbb'
