@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# TODO: add some check?
-
+# Store most if not all information required to play the game
+# Intended to be a model in the MVC pattern
 class Mastermind
   attr_reader :max_turn, :code_bits, :code_max_length, :code
   attr_accessor :current_turn, :won
@@ -30,7 +30,7 @@ class Mastermind
     code
   end
 
-  def generate_hint(input)
+  def self.generate_hint(input, secret_code)
     # if a code bit in input exists in the secret code, that's a red
     # if a code_bit in input exists in the secret code, at the right location, that's a black
     # if a code_bit in input does not exist in the secret code, that's white
@@ -38,9 +38,9 @@ class Mastermind
     # Assume input's length is the same as @code_max_length
     # Assume input is a string of digits in range @code_bits, with no space.
 
-    frequency_helper = calculate_frequency(@code)
+    frequency_helper = calculate_frequency(secret_code)
 
-    hint, counted, frequency_helper = generate_black_hint(input, frequency_helper)
+    hint, counted, frequency_helper = generate_black_hint(input, frequency_helper, secret_code)
 
     # generate_red_hint
     input.split('').each_with_index do |code_bit, index|
@@ -53,30 +53,36 @@ class Mastermind
     hint
   end
 
+  def generate_hint(input)
+    Mastermind.generate_hint(input, @code)
+  end
+
   def match?(input)
     input == @code
   end
 
-  private
+  class << self
+    private
 
-  def calculate_frequency(input)
-    freq = Hash.new(0)
-    input.each_char { |char| freq[char] += 1 }
-    freq
-  end
-
-  def generate_black_hint(input, frequency_helper)
-    hint = ''
-    counted = Array.new(input.length, false)
-
-    input.split('').each_with_index do |code_bit, index|
-      next unless code_bit == code[index]
-
-      hint += 'b'
-      counted[index] = true
-      frequency_helper[code_bit] -= 1
+    def calculate_frequency(input)
+      freq = Hash.new(0)
+      input.each_char { |char| freq[char] += 1 }
+      freq
     end
-    [hint, counted, frequency_helper]
+
+    def generate_black_hint(input, frequency_helper, secret_code)
+      hint = ''
+      counted = Array.new(input.length, false)
+
+      input.split('').each_with_index do |code_bit, index|
+        next unless code_bit == secret_code[index]
+
+        hint += 'b'
+        counted[index] = true
+        frequency_helper[code_bit] -= 1
+      end
+      [hint, counted, frequency_helper]
+    end
   end
 end
 
